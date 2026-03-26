@@ -66,3 +66,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+# Authentication solution for Rails
+gem "devise", "~> 5.0"
