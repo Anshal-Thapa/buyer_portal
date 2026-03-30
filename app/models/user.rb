@@ -3,4 +3,10 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+
+  has_many :favourites, dependent: :destroy
+  has_many :favourite_properties, through: :favourites, source: :property
+
+  validates :name, presence: true
+  validates :role, inclusion: { in: %w[buyer admin] }
 end
