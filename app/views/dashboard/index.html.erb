@@ -1,0 +1,47 @@
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-gray-800">
+    Hello, <%= current_user.name %>
+  </h1>
+  <p class="text-sm text-gray-500 mt-1">
+    Role: <span class="font-medium text-gray-700"><%= current_user.role %></span>
+  </p>
+</div>
+
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-lg font-semibold text-gray-700">My Favourites</h2>
+  <%= link_to "Browse properties ->", properties_path,
+      class: "text-sm text-blue-600 hover:underline" %>
+</div>
+
+<% if @favourite_properties.empty? %>
+  <div class="bg-white border border-dashed border-gray-300 rounded-2xl px-8 py-16 text-center">
+    <p class="text-gray-600 font-medium">No favourites yet</p>
+    <p class="text-sm text-gray-400 mt-1 mb-4">Browse properties and hit the heart button to save them here.</p>
+    <%= link_to "Browse properties", properties_path,
+        class: "inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg" %>
+  </div>
+
+<% else %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% @favourites.each do |favourite| %>
+      <div id="favourite-card-<%= favourite.id %>"
+           class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+
+        <h3 class="font-semibold text-gray-800 mb-1"><%= favourite.property.title %></h3>
+        <p class="text-sm text-gray-500 mb-1"><%= favourite.property.address %></p>
+        <p class="text-sm font-medium text-blue-700 mb-3">
+          Rs. <%= number_with_delimiter(favourite.property.price) %>
+        </p>
+        <p class="text-xs text-gray-400 mb-4">
+          <%= favourite.property.bedrooms %> beds &nbsp;
+          <%= favourite.property.bathrooms %> baths
+        </p>
+
+        <%= button_to "Remove",
+            favourite_path(favourite),
+            method: :delete,
+            class: "w-full text-sm text-red-500 border border-red-200 hover:bg-red-50 rounded-lg py-1.5 cursor-pointer" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
